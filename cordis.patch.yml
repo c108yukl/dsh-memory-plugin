@@ -1,0 +1,11 @@
+# dsh-supermemory-plugin 的 bundle patch
+#
+# id 与包名一致（商城契约），name 解析到 package.json 的 exports["."]。
+# 真正的配置项在插件 Config 里（设置页可改），这里只放能跑起来的默认值。
+- insert:
+    - id: dsh-supermemory-plugin
+      name: 'dsh-supermemory-plugin'
+      config:
+        enabled: true
+        # projectPath 留空 = 使用插件内置后端（推荐，装完即用）。
+        # 要接已有 memory-agent 源码目录再填它；也可用 MEMAGENT_HOME / MEMAGENT_PROJECT 给默认值。

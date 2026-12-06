@@ -1,0 +1,1 @@
+{"scenario": "metacognition_calibration", "description": "元认知校准（E7）：同一库内有把握的查询无不确定标记、库里完全没有的主题查询直接命中全部自知低置信（feeling-of-knowing）——低置信与错误强相关", "steps": [{"op": "add", "content": "请记住：部署前必须跑迁移脚本", "type": "preference_statement"}, {"op": "expect_confident", "query": "部署前要做什么准备"}, {"op": "expect_uncertain", "query": "量子纠错码的阈值定理"}]}

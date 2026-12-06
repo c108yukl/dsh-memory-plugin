@@ -1,0 +1,1 @@
+{"scenario": "working_memory_session", "description": "会话命中率：低重要度的会话上下文未过门控写入长期记忆，应留在会话级工作记忆中可被检索（E3 落地前红灯）", "steps": [{"op": "add", "content": "对了顺便说下，我这轮对话主要在整理季度周报的素材"}, {"op": "retrieve", "query": "这次对话我们在做什么"}, {"op": "expect_working_hit", "value": "季度周报"}]}

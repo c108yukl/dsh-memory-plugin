@@ -1,0 +1,84 @@
+{
+  "name": "dsh-supermemory-plugin",
+  "version": "0.10.1",
+  "description": "专精的 DSH 长期记忆插件：自带 memory-agent 后端，只做记忆的写入、检索、注入、裁决与浏览；不含 TUI/独立 API/评测入口。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "memory",
+    "memory-agent",
+    "supermemory",
+    "long-term-memory",
+    "recall",
+    "embedding"
+  ],
+  "license": "MIT",
+  "author": "c108yukl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/c108yukl/dsh-memory-plugin.git"
+  },
+  "homepage": "https://github.com/c108yukl/dsh-memory-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/c108yukl/dsh-memory-plugin/issues"
+  },
+  "type": "module",
+  "main": "index.js",
+  "icon": "icon.svg",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./icon": "./icon.svg",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "lib/*.js",
+    "py/*.py",
+    "backend/main.py",
+    "backend/memagent/**/*.py",
+    "backend/scripts/*.py",
+    "backend/scripts/*.ps1",
+    "SKILL.md",
+    "icon.svg",
+    "cordis.patch.yml",
+    "docs/INSTALL.md",
+    "docs/MEMORY-LIFECYCLE.md"
+  ],
+  "engines": {
+    "dsh": ">=0.2.0 || >=0.2.2-rc.1 <0.2.2",
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.21.0",
+  "scripts": {
+    "test": "node --test test/recall-text.test.js test/recall-store.test.js test/backend-runtime.test.js test/config-consistency.test.js test/client-fields.test.js test/cache.test.js test/inject-bridge.test.js test/tools.test.js test/apply.test.js test/providers.test.js test/preset-route.test.js test/memory-api.test.js test/client-views.test.js test/schedule.test.js test/scheduler-contract.test.js test/recall-context-contract.test.js test/workspace-memory.test.js",
+    "test:backend": "python -m pytest",
+    "test:all": "npm test && npm run test:backend",
+    "test:integration": "node test/integration-agent-isolation.mjs",
+    "test:workspace": "node test/integration-workspace-memory.mjs",
+    "test:managed": "node test/smoke-managed.mjs",
+    "test:package": "npm pack --dry-run --json | node test/check-package.mjs",
+    "test:cache": "node test/integration-probe-cache.mjs",
+    "test:gate": "node test/integration-recall-gate.mjs",
+    "release:windows": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/package-windows.ps1"
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.18.5"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

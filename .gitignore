@@ -1,0 +1,34 @@
+# 依赖（桌面 profile 里是符号链接，不进版本库）
+node_modules/
+
+# 临时探针与数据库快照
+_probe*
+_mem_snapshot*
+*.db
+*.db-shm
+*.db-wal
+
+# 日志
+*.log
+
+# 系统杂物
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 备份与归档
+*.bak
+*.bak-*
+
+# 另一个主题（Windows 快捷方式取证），不属于本仓库
+lnk-forensics/
+_recon/
+
+# Current memory plugin
+.tmp/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+/backend/data/
+/dist/
