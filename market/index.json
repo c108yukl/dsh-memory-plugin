@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "title": {
+    "en": "DSH Memory",
+    "zh": "DSH 记忆库"
+  },
+  "plugins": [
+    {
+      "name": "dsh-supermemory-plugin",
+      "title": {
+        "en": "DSH Memory",
+        "zh": "DSH 记忆库"
+      },
+      "description": {
+        "en": "Workspace-aware long-term memory with recall previews, original sources and fact history.",
+        "zh": "按工作区管理长期记忆，提供召回预览、原话核对和历史有效值查询。"
+      },
+      "author": "c108yukl",
+      "icon": "../icon.svg",
+      "homepage": "https://github.com/c108yukl/dsh-memory-plugin",
+      "repository": {
+        "url": "https://github.com/c108yukl/dsh-memory-plugin"
+      },
+      "versions": [
+        {
+          "version": "0.10.1",
+          "publishTimestamp": 1796551128,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/c108yukl/dsh-memory-plugin",
+            "commit": "d1bc2e18c08fc435d35ba0d547ad09235dae8d59"
+          },
+          "engines": {
+            "dsh": ">=0.2.0 || >=0.2.2-rc.1 <0.2.2"
+          }
+        }
+      ]
+    }
+  ]
+}
